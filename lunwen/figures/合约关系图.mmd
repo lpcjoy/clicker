@@ -1,0 +1,14 @@
+flowchart TB
+    owner["管理员"] --> registry["MemberRegistry"]
+    owner --> governance["ContextGovernance"]
+    owner --> box["GovernedBox"]
+
+    registry --> memberCheck["维护全局成员资格"]
+    governance --> contextState["维护事项 / 小组 / 代表 / 提案状态"]
+    governance --> registry
+    governance --> box
+    box --> policy["保存政策文本与版本"]
+
+    relation1["成员资格"] -.-> registry
+    relation2["事项身份资格"] -.-> governance
+    relation3["治理执行结果"] -.-> box

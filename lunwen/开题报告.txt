@@ -1,0 +1,209 @@
+“1.研究目的及意义（国内外研究现状概述）
+随着区块链技术和去中心化理念的兴起，去中心化自治组织（DAO）作为一种新型
+的组织形态受到了广泛关注 。
+DAO 的核心优势在于利用智能合约将组织规则代码化和自动化，解决了传统中心化
+组织中普遍存在的决策不透明、效率低下以及信息不对称等问题 。然而，现有的组织模
+式在面对社区化协作时，依然在透明度、信任建立和执行效率上存在诸多痛点。例如，
+传统社区治理依赖于中心化的平台或管理者进行决策，容易导致信息壁垒，甚至出现投
+票作假、结果操纵等问题
+本项目正是基于这一背景，旨在设计和构建一个“智能合约驱动的DAO平台”
+本研究的核心目的在于，通过将提案发起、投票、计票以及最终的决议执行等全套
+治理流程，完全部署在以太坊测试网络上 ，从而实现一个透明、高效、自动化的社区治
+理解决方案。
+本研究的意义体现在以下三个层面：
+理论意义： 本项目是对DAO治理机制的一种工程化实践与验证。它不仅探索了智
+能合约在组织治理领域的应用边界，还将深入实践 Governor 模式、时间锁（Timelock）
+等先进的链上治理架构。通过构建一个高可靠性、高信任度的治理模型 ，为分布式系统
+的协作理论提供了新的实证案例。
+实践价值：本项目将产出一个最小可行性产品（MVP），即一个功能完备的去中心
+化提案平台（DApp）。该平台允许任何社区成员通过连接加密钱包参与治理 ，为小型
+开源项目、学生社团、或线上兴趣小组提供一种低成本、高效率、高透明度的民主自治
+工具 。
+学术与工程价值：作为区块链工程专业的毕业设计，本项目涵盖了DApp开发的全
+栈技术，包括使用 Solidity 进行合约开发利用 Hardhat 框架进行测试部署采用 Vue 框
+架构建前端以及使用 Ethers.js 进行链上交互这对学生综合运用所学知识、提升工程实践
+能力具有重要意义。
+国内外研究现状概述：
+国内外对DAO的研究正处于高速发展阶段。在国际上，研究与实践紧密结合，以
+Ethereum 白皮书为起点，涌现了大量以智能合约为基础的治理实践。Compound 和
+Uniswap 等头部项目，其开源的 Governor 治理框架已成为事实上的行业标准，证明了链
+上治理的可行性。同时，学术界对智能合约安全性的研究也日益深入（如 Atzei 等人的
+研究 ），Consensys 和 OpenZeppelin 等机构则提供了最佳实践指南和安全合约库，推
+动了DAO开发的工程化和规范化。
+在国内，研究起步虽晚，但发展迅速。学者们（如邢会强袁勇等）主要从 DAO 的
+法律挑战、组织形态演进、关键技术（如安全、效率）等方面进行探讨。国内的实践更
+多集中在联盟链和特定行业的应用上，但在公链 DAO 治理的原创性框架方面与国际尚
+有差距。
+综上所述，目前 DAO 治理在理论和实践上（特别是 OpenZeppelinGovernor 模式）
+已有成熟的参考原型但构建一个易用、安全、且流程完整的 DApp 平台仍是当前研究和
+工程实践的热点本项目即在这些研究现状的基础上，进行工程化实现与优化。
+2.研究的基本内容、目标
+研究的基本内容：
+本项目的内容是设计并实现一个完整的 DAO 治理平台，主要包含三大技术模块：
+核心智能合约模块（链上）：
+使用 Solidity 语言编写，并利用 OpenZeppelin 合约库。
+实现 ERC-20 治理代币合约，作为社区成员的投票权凭证。
+实现核心治理合约（Governor 模式），负责提案的创建、投票逻辑、计票和状态管
+理。
+实现时间锁合约（Timelock），作为安全缓冲机制，确保通过的提案在执行前有公
+示期。
+前端交互平台模块（DApp)：
+采用 Vue 前端框架开发用户界面。
+实现加密钱包（如 MetaMask）的连接与身份验证。
+实现提案中心功能，包括提案创建、提案列表浏览（按状态分类）。
+实现实时投票操作界面（赞成反对弃权）。
+区块链交互模块：
+使用 Ethers.js 库作为前端与区块链通信的桥梁。
+实现从链上智能合约实时读取数据（如提案状态、用户投票权）。
+实现向链上发送交易（如创建提案、执行投票）。
+研究目标：
+合约目标： 成功编写、测试并部署上述三大核心智能合约（ERC-20、Governor、
+Timelock）至 Ethereum 测试网络（如 Sepolia）。
+功能目标：完成 DApp 前端 MVP（最小可行产品）的开发，实现用户从连接钱包、
+创建提案、进行投票到查看提案执行的完整治理闭环。
+集成目标： 确保前端 DApp 与链上智能合约的交互流畅、数据同步准确、功能稳
+定可靠。
+3.拟采取的研究方法（技术方案及措施）
+拟采取的研究方法：
+文献研究法： 深入研读 DAO 治理相关的白皮书、学术论文和开源项目资料（如
+Compound、Uniswap），系统梳理 DAO 的治理机制、运行原理及安全挑战，为本设计
+提供理论支撑。
+案例分析法： 重点分析 OpenZeppelinGovernor 合约的架构，借鉴其在权限管理、
+投票机制和时间锁安全方面的成熟设计。
+原型迭代法（MVP）： 采用敏捷开发思想，首先构建一个具备核心功能（提案、投
+票）的最小可行产品，通过测试和联调，快速验证技术方案的可行性，再逐步进行功能
+优化和体验完善
+技术方案及措施：
+技术选型方案：
+智能合约： 选用 Solidity 语言，基于 OpenZeppelin 安全合约库进行开发，确保合
+约的安全性和稳定性。
+开发框架：选用 Hardhat 框架，利用其强大的测试、部署和本地网络模拟功能，保
+障开发效率和合约质量。
+前端框架： 选用 Vue 框架，利用其成熟的生态和组件化开发的便利性，快速构建
+DApp 界面。
+交互方案： 选用 Ethers.js 库，处理前端与区块链的异步通信、事件监听和交易签
+名。
+系统架构措施：采用前后端分离的设计思想。后端（智能合约）负责核心治理逻辑
+和状态存储，确保其去中心化和不可篡改。前端（DApp）负责用户交互和数据可视化。
+两者通过 Ethers.js 库进行解耦通信。
+安全保障措施： 严格遵循 Consensys 智能合约安全最佳实践；在 Hardhat 环境中
+编写充分的单元测试，模拟提案的全生命周期；在部署至 Sepolia 测试网后，进行模拟
+攻击和压力测试，确保 Timelock 机制有效。
+4.进度安排
+2025 年 10 月 24 日 —2025 年 11 月 3 日，指导老师与学生见面沟通，进行选题指
+导；学生查阅区块链基础、软件著作权管理相关资料，确定选题方向，收集系统开发案
+例，梳理核心需求，完成选题确定。
+2025 年 11 月 4 日 —2025 年 11 月 7 日，指导教师下达任务书。
+2025 年 11 月 8 日 —2025 年 11 月 29 日，阅读大量参考文献，构建系统技术架构，
+形成完整设计方案，撰写开题报告并提出开题答辩申请；完成开题答辩，根据答辩意见
+调整设计方案，最终完成开题。
+2025 年 11 月 29 日 —2026 年 4 月 2 日，自主学习区块链测试网部署、简单智能合
+约编写，完成开发环境搭建，每周与指导教师沟通学习进度及问题；设计数据库表结构
+与智能合约，编写系统整体代码框架；完成著作权链上存证模块开发，调试存证数据上
+链与链下同步流程；开发著作权查询验证模块与基础信息管理模块，进行模块间联调，
+修复代码漏洞；完成设计框架搭建和实验数据准备，撰写设计说明书初稿。
+2026 年 4 月 3 日 —2026 年 4 月 7 日，进行中期检查，在指导教师指导下完善系统
+设计，修改设计说明书。
+2026 年 4 月 8 日 —2026 年 4 月 30 日，编写系统测试用例，验证著作权链上存证、
+查询验证、基础信息管理三大模块功能完整性与稳定性；完成系统总体框架及各功能模
+块的最终调试，优化代码，完善测试数据。
+2026 年 5 月 1 日 —2026 年 5 月 8 日，完成毕业设计说明书的修改完善，进行文档
+重合比检测，最终完成说明书定稿。
+2026 年 5 月 9 日 —2026 年 5 月 23 日，将毕业设计提交指导教师评审，根据评审
+意见补充完善；提交评阅人评审，根据评阅反馈调整系统功能或说明书文档；准备毕业
+答辩 PPT，完成毕业设计答辩。
+5.研究条件和可能存在的问题
+研究条件：
+硬件与网络： 具备良好网络连接的个人计算机，满足 Node.js 环境、 Hardhat 本
+地网络和 Vue 前端开发的性能需求。
+软件与工具： 操作系统（Windows），开发工具（VSCode），版本控制（Git），
+以及本项目技术栈所需的核心软件（Hardhat、VueCLI、Ethers.js、Node.js）。
+知识与资料：具备 Solidity 和 Vue 的基础知识；可访问 Ethereum、OpenZeppelin、
+Hardhat 等官方文档 ；具备任务书规定的15篇参考文献作为理论和技术支持；可获得指
+导教师的专业指导。
+环境支持： 可免费使用 EthereumSepolia 测试网络及 Faucet（水龙头）获取测试
+代币，用于合约部署和功能测试。
+可能存在的问题及解决方案：
+问题： 智能合约安全漏洞。Solidity 编程易受重入攻击、整数溢出等漏洞威胁，一
+旦部署难以修改。
+解决方案： 严格遵循安全最佳实践；不自行编写 ERC-20、权限控制等基础合约，
+全面使用 OpenZeppelin 经过审计的标准合约库；利用 Hardhat 编写全面的单元测试 。
+问题： DApp 异步交互与状态同步。前端与区块链的交互是异步的，交易可能
+Pending、失败或成功，导致前端状态与链上状态不一致。
+解决方案： 充分利用 Ethers.js 的事件监听（EventListener）机制，实时订阅合约
+事件（如 ProposalCreated、VoteCast），在交易确认后及时更新前端 Vue 视图，并提供
+清晰的加载（Loading）和错误提示。
+问题： 治理逻辑复杂。Governor、Timelock 和 Token 之间的权限配置、提案生命
+周期（投票延迟、投票期、执行延迟）管理复杂，易出错。
+解决方案：在 Hardhat 本地网络上进行充分的模拟，编写自动化测试脚本，完整模
+拟从提案、投票、排队（Queue）、到执行（Execute）的全流程，确保逻辑自洽。
+6.重点难点
+研究重点：
+Governor 治理合约的设计与实现： 这是项目的核心。重点在于如何利用
+OpenZeppelin Governor 模块，配置正确的投票机制（如投票延迟、投票期、法定人数）、
+提案阈值，并使其与 ERC-20 代币合约正确挂钩。
+DApp 核心功能联调： 重点在于实现前端 DApp 与后端智能合约的顺畅交互。确
+保 Ethers.js 能够准确地读取链上状态（如提案列表、用户票数），并正确地发送交易（如
+创建提案、投票）。
+治理流程的完整性： 重点是实现一个完整的治理生命周期，即从提案创建、激活投
+票、投票统计、提案进入 Timelock 队列、到最终在 Timelock 中被执行的完整闭环
+研究难点：
+Timelock（时间锁）合约的集成与安全： 难点在于正确配置 Timelock 的权限。
+Timelock 必须是 Governor 合约的唯一执行者，同时 Governor 只能通过 Timelock 来
+执行提案。这种复杂的权限交织是确保 DAO 安全（防止恶意提案立即执行）的关键，
+也是调试的难点。
+DApp 状态的实时与一致性管理： DApp 面对的是一个异步且最终一致的系统（区
+块链）。难点在于如何处理 Ethers.js 的事件监听，在网络拥堵、交易失败、区块重组等
+情况下，依然能向用户提供一个相对准确和响应及时的前端界面。
+合约的自动化测试： 由于治理流程时间跨度长（涉及投票期、执行延迟），难点在
+于如何使用 Hardhat 的工具（如 evm_increaseTime）在测试脚本中“快进”区块链时间 ，
+以自动化、高效率的方式测试整个 DAO 治理的生命周期。
+7.预期结果和成果形式
+预期结果
+合约层： 成功在 EthereumSepolia 测试网络上部署一套功能完备的 DAO 治理智
+能合约，包括 ERC-20 治理代币、Governor 核心合约和 Timelock 安全合约。
+应用层：成功开发一个基于 Vue 的 DApp（MVP，用户可通过该 DApp 连接钱包，
+并完成创建提案、浏览提案、对提案进行投票（赞成反对弃权）、以及查看提案执行状
+态的完整操作。
+功能层：实现一个完整的、端到端的 DAO 治理流程。即一个提案从被创建，到通
+过投票，进入 Timelock 队列，并最终被成功执行的自动化闭环。
+成果形式：
+毕业设计说明书： 按照学院要求撰写，详细阐述项目背景、设计原理、技术选型、
+系统实现、测试结果和总结的毕业论文（定稿）。
+源代码与项目文件： 包含所有 Solidity 智能合约代码、 Hardhat 测试和部署脚本、
+以及 Vue 前端 DApp 的完整项目源代码。
+答辩 PPT 与 Demo： 用于毕业答辩的演示文稿（PPT）以及 DAO 平台核心功能
+的现场演示（Demo）。
+8.参考文献
+[1] BUTERIN V. A next-generation smart contract and decentralized application
+platform[J]. Ethereum White Paper, 2014.
+[2] ANTONOPOULOS A M. Mastering Ethereum Building Smart Contracts and DApps[M].
+Boston O'Reilly Media, 2018.
+[3] OpenZeppelin. OpenZeppelin Contracts Governor Documentation[EBOL].
+[2023-10-27]. httpsdocs.openzeppelin.comcontractsgovernance.
+[4] WANG S, OUYANG L, YUAN Y, et al. A smart contract-based and decentralized
+DAO governance scheme[C]IEEE. 2019 IEEE International Conference on Blockchain
+(Blockchain). Piscataway IEEE, 2019 524-529.
+[5] 邢会强. 去中心化自治组织(DAO)的法律挑战与应对[J]. 法学研究, 2021, 43(6)
+159-177.
+[6] Hardhat.HardhatDocumentation[EBOL].[2023-10-27].
+httpshardhat.orgdocs.
+[7] Ethers.Ethers.jsDocumentation[EBOL].[2023-10-27].
+httpsdocs.ethers.org.
+[8] ZHANG P, LIU S, et al. Research on key technologies of blockchain-based
+decentralized autonomous organization[J]. Journal of Computer Research and
+Development, 2022, 59(4) 742-756.
+[9] ETHEREUM FOUNDATION. Solidity Language Documentation[EBOL]. [2023-10-27].
+httpsdocs.soliditylang.org.
+[10] LESAEGES R, HAYES T. Compound The Money Market Protocol[EBOL].
+[2019-02-23]. httpscompound.financedocumentsCompound.Whitepaper.pdf.
+[11] YU E (EVAN YOU), et al. Vue.js Documentation[EBOL]. [2023-10-27].
+httpsvuejs.orgguideintroduction.html.
+[12] ATZEI N, BARTOLETTI M, CIMOLI T. A Survey of Attacks on Ethereum Smart
+Contracts (SoK)[C]Principles of Security and Trust. Springer, 2017 164-186.
+[13] ADAMS H, ZINSMEISTER N, et al. Uniswap V2 Core[EBOL]. [2020-03-20].
+httpsuniswap.orgwhitepaper.pdf.
+[14] 袁勇, 王飞跃. DAO 组织与治理的未来[J]. 智能科学与技术学报, 2019, 1(1)
+1-5.
+[15] CONSENSYS. Smart Contract Security Best Practices[EBOL]. [2023-10-27].
+httpsconsensys.github.iosmart-contract-best-practices”

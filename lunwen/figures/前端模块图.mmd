@@ -1,0 +1,19 @@
+flowchart TB
+    app["App.vue"] --> wallet["钱包连接模块"]
+    app --> member["成员状态展示模块"]
+    app --> admin["管理员模块"]
+    app --> list["事项列表模块"]
+    app --> detail["事项详情模块"]
+    app --> result["执行结果展示模块"]
+
+    subgraph detailChildren["事项详情子模块"]
+        group["小组创建与加入"]
+        election["组内代表投票"]
+        child["下一层事项发起"]
+        proposal["提案创建与投票"]
+    end
+
+    detail --> group
+    detail --> election
+    detail --> child
+    detail --> proposal

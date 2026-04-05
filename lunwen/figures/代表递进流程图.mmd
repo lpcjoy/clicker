@@ -1,0 +1,11 @@
+flowchart LR
+    members["全局注册成员"] --> contextA["第一层事项"]
+    contextA --> groupA["围绕事项自由组队"]
+    groupA --> repA["第一层代表"]
+    repA --> contextB["第二层事项"]
+    contextB --> repB["第二层代表或提案参与者"]
+    repB --> contextC["第三层事项（可选）"]
+
+    isolate1["身份仅在当前事项中成立"] -.-> contextA
+    isolate2["上一层代表经确认后才能进入下一层"] -.-> contextB
+    isolate3["不同事项中的身份彼此隔离"] -.-> contextC

@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph presentation["展示与交互层"]
+        user["管理员 / 成员 / 代表"] --> frontend["Vue 3 前端 DApp"]
+        frontend --> wallet["MetaMask 钱包"]
+        frontend --> ethers["Ethers.js 交互接口"]
+        wallet --> ethers
+    end
+
+    subgraph contracts["合约逻辑层"]
+        registry["MemberRegistry\n成员准入合约"]
+        governance["ContextGovernance\n事项治理合约"]
+        box["GovernedBox\n治理结果合约"]
+    end
+
+    subgraph chain["链上状态层"]
+        state1["成员状态"]
+        state2["事项 / 小组 / 代表状态"]
+        state3["政策文本 / 版本状态"]
+    end
+
+    ethers --> registry
+    ethers --> governance
+    ethers --> box
+
+    governance --> registry
+    governance --> box
+
+    registry --> state1
+    governance --> state2
+    box --> state3

@@ -1,0 +1,14 @@
+flowchart TD
+    step1["1. 管理员注册全局成员"] --> step2["2. 创建根事项并指定参与者"]
+    step2 --> step3["3. 参与者创建或加入小组"]
+    step3 --> step4["4. 锁定小组成员"]
+    step4 --> step5["5. 组内一人一票选代表"]
+    step5 --> step6["6. 确认各组代表"]
+    step6 --> branch{"7. 下一层事项类型"}
+    branch -->|代表选举| step7a["8A. 创建下一层代表选举事项"]
+    branch -->|提案表决| step7b["8B. 创建提案表决事项"]
+    step7a --> step3
+    step7b --> step8["9. 发起提案"]
+    step8 --> step9["10. 事项参与者投票"]
+    step9 --> step10["11. 执行提案"]
+    step10 --> step11["12. 更新 GovernedBox 状态"]
