@@ -1,19 +1,37 @@
 flowchart TB
-    app["App.vue"] --> wallet["钱包连接模块"]
-    app --> member["成员状态展示模块"]
-    app --> admin["管理员模块"]
-    app --> list["事项列表模块"]
-    app --> detail["事项详情模块"]
-    app --> result["执行结果展示模块"]
+    app["App.vue\n前端入口与全局状态管理"] --> topbar["顶部状态栏\n钱包 / 网络 / 当前账户 / 刷新"]
+    app --> tabs["页面切换\n监控控制台 / 业务操作页"]
+    app --> admin["全局管理折叠区\n成员注册 / 根事项创建"]
 
-    subgraph detailChildren["事项详情子模块"]
-        group["小组创建与加入"]
-        election["组内代表投票"]
-        child["下一层事项发起"]
-        proposal["提案创建与投票"]
+    tabs --> dashboard["监控控制台"]
+    tabs --> workspace["业务操作页"]
+
+    subgraph dashboardChildren["监控控制台子模块"]
+        nav["左侧导航"]
+        overview["总览\n成员数 / 事项数 / 政策版本"]
+        forest["事项关系森林"]
+        process["过程追踪"]
+        address["地址追踪"]
+        events["事件流"]
+        history["政策历史"]
     end
 
-    detail --> group
-    detail --> election
-    detail --> child
-    detail --> proposal
+    dashboard --> nav
+    nav --> overview
+    nav --> forest
+    nav --> process
+    nav --> address
+    nav --> events
+    nav --> history
+
+    subgraph workspaceChildren["业务操作页子模块"]
+        list["左栏：事项列表"]
+        detail["中栏：事项详情\n身份 / 边界 / 流程 / 小组 / 提案"]
+        rail["右栏：当前事项操作\n默认折叠，仅突出当前步骤"]
+    end
+
+    workspace --> list
+    workspace --> detail
+    workspace --> rail
+    list --> detail
+    detail --> rail

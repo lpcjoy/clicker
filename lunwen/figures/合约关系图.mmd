@@ -5,6 +5,8 @@ flowchart TB
 
     registry --> memberCheck["维护全局成员资格"]
     governance --> contextState["维护事项 / 小组 / 代表 / 提案状态"]
+    governance --> stopRule["维护终止代表人数规则"]
+    governance --> eventState["记录治理事件与执行流程"]
     governance --> registry
     governance --> box
     box --> policy["保存政策文本与版本"]

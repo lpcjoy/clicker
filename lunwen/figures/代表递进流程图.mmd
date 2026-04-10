@@ -1,11 +1,15 @@
 flowchart LR
-    members["全局注册成员"] --> contextA["第一层事项"]
+    rule["根事项设置\n终止代表人数"] --> contextA["第 1 层事项"]
+    members["全局注册成员"] --> contextA
     contextA --> groupA["围绕事项自由组队"]
-    groupA --> repA["第一层代表"]
-    repA --> contextB["第二层事项"]
-    contextB --> repB["第二层代表或提案参与者"]
-    repB --> contextC["第三层事项（可选）"]
+    groupA --> repA["第 1 层代表"]
+    repA --> contextB["第 2 层事项"]
+    contextB --> repB["第 2 层代表"]
+    repB --> threshold{"是否达到终止阈值?"}
+    threshold -->|否| contextC["继续创建更高层代表选举事项"]
+    threshold -->|是| proposal["转入提案表决层"]
+    threshold -->|是且无需继续治理| stop["在当前层结束代表递进"]
 
     isolate1["身份仅在当前事项中成立"] -.-> contextA
-    isolate2["上一层代表经确认后才能进入下一层"] -.-> contextB
-    isolate3["不同事项中的身份彼此隔离"] -.-> contextC
+    isolate2["下一层参与者仅来源于上一层已确认代表"] -.-> contextB
+    isolate3["达到阈值后不再无限派生代表选举事项"] -.-> threshold
